@@ -1,0 +1,499 @@
+/* ============================================
+   Neon Snake — 全局樣式
+   深色霓虹風格 + 毛玻璃效果
+   ============================================ */
+
+/* ---------- CSS 變數 ---------- */
+:root {
+  --bg-deep: #0f172a;
+  --bg-card: rgba(15, 23, 42, 0.6);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --cyan: #00e5ff;
+  --cyan-dim: rgba(0, 229, 255, 0.15);
+  --fuchsia: #d946ef;
+  --fuchsia-dim: rgba(217, 70, 239, 0.15);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --danger: #f43f5e;
+  --success: #34d399;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------- 重置與基礎 ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  height: 100%;
+}
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg-deep);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ---------- 動態背景球體 ---------- */
+.bg-orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-orb--cyan {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--cyan) 0%, transparent 70%);
+  top: -150px;
+  left: -100px;
+  animation: orbFloat1 12s ease-in-out infinite alternate;
+}
+.bg-orb--fuchsia {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--fuchsia) 0%, transparent 70%);
+  bottom: -120px;
+  right: -80px;
+  animation: orbFloat2 14s ease-in-out infinite alternate;
+}
+@keyframes orbFloat1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(80px, 60px) scale(1.1); }
+  100% { transform: translate(-40px, 100px) scale(0.95); }
+}
+@keyframes orbFloat2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-60px, -80px) scale(1.15); }
+  100% { transform: translate(50px, -40px) scale(0.9); }
+}
+
+/* ---------- 畫面切換 ---------- */
+.screen {
+  display: none;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  padding: 32px 16px;
+}
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+/* 遊戲與記錄畫面頂部對齊 */
+#game-screen.active,
+#records-screen.active {
+  justify-content: flex-start;
+  padding-top: 16px;
+}
+
+/* ---------- 毛玻璃卡片 ---------- */
+.glass-card {
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius);
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.glass-card--game {
+  max-width: 520px;
+}
+.glass-card--records {
+  max-width: 640px;
+  padding: 32px 28px;
+}
+
+/* ---------- 漸層文字標題 ---------- */
+.gradient-title {
+  font-size: 2.8rem;
+  font-weight: 700;
+  text-align: center;
+  background: linear-gradient(135deg, var(--cyan), var(--fuchsia));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 4px;
+  letter-spacing: -0.5px;
+}
+.gradient-title--sm {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+.subtitle {
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 32px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+/* ---------- 表單 ---------- */
+.form-group {
+  margin-bottom: 20px;
+}
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+.form-group input::placeholder {
+  color: var(--text-muted);
+}
+.form-group input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan-dim);
+}
+.error-msg {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  text-align: center;
+  padding: 8px;
+  background: rgba(244, 63, 94, 0.1);
+  border-radius: var(--radius-sm);
+}
+.auth-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.auth-buttons .neon-btn {
+  flex: 1;
+}
+
+/* ---------- 霓虹按鈕 ---------- */
+.neon-btn {
+  padding: 12px 24px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  background: linear-gradient(135deg, #0891b2, #06b6d4, #22d3ee);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.3), inset 0 1px 0 rgba(255,255,255,0.15);
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.neon-btn:hover {
+  box-shadow: 0 0 32px rgba(0, 229, 255, 0.55), inset 0 1px 0 rgba(255,255,255,0.2);
+  transform: translateY(-1px);
+  filter: brightness(1.1);
+}
+.neon-btn:active {
+  transform: translateY(0);
+  filter: brightness(0.95);
+}
+.neon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+.neon-btn--secondary {
+  background: linear-gradient(135deg, rgba(217, 70, 239, 0.2), rgba(217, 70, 239, 0.35));
+  box-shadow: 0 0 16px rgba(217, 70, 239, 0.2), inset 0 1px 0 rgba(255,255,255,0.08);
+  border: 1px solid rgba(217, 70, 239, 0.3);
+}
+.neon-btn--secondary:hover {
+  box-shadow: 0 0 28px rgba(217, 70, 239, 0.45), inset 0 1px 0 rgba(255,255,255,0.12);
+  background: linear-gradient(135deg, rgba(217, 70, 239, 0.3), rgba(217, 70, 239, 0.5));
+}
+.neon-btn--small {
+  padding: 8px 18px;
+  font-size: 0.9rem;
+}
+
+/* ---------- 頂部導覽列 ---------- */
+.top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 640px;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.nav-user {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.nav-user::before {
+  content: '👤 ';
+}
+.nav-links {
+  display: flex;
+  gap: 8px;
+}
+.nav-btn {
+  padding: 6px 14px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.nav-btn:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- 遊戲資訊列 ---------- */
+.game-info {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 20px;
+}
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.info-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+}
+.info-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+
+/* ---------- 遊戲畫布 ---------- */
+.canvas-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+#game-canvas {
+  display: block;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  /* 漸層描邊效果 */
+  outline: 2px solid rgba(0, 229, 255, 0.2);
+  outline-offset: 0;
+  box-shadow:
+    0 0 30px rgba(0, 229, 255, 0.12),
+    0 0 60px rgba(217, 70, 239, 0.06),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  background-color: rgba(2, 6, 23, 0.9);
+}
+
+/* 遊戲覆蓋層 */
+.game-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 8px;
+  z-index: 2;
+}
+.game-overlay.hidden {
+  display: none;
+}
+.overlay-content {
+  text-align: center;
+  padding: 24px;
+}
+.overlay-content h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+.overlay-content p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+.overlay-content .final-score {
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--cyan);
+  margin-bottom: 4px;
+}
+
+/* ---------- 遊戲控制 ---------- */
+.game-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- 統計卡片 ---------- */
+.stats-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 12px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-sm);
+}
+.stat-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ---------- 分頁標籤 ---------- */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+.tab-btn {
+  flex: 1;
+  padding: 10px 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.tab-btn:hover {
+  color: var(--text-secondary);
+}
+.tab-btn.active {
+  color: var(--text-primary);
+  background: rgba(0, 229, 255, 0.1);
+  box-shadow: 0 0 12px var(--cyan-dim);
+}
+.tab-content {
+  display: none;
+}
+.tab-content.active {
+  display: block;
+}
+
+/* ---------- 記錄表格 ---------- */
+.records-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.records-table th {
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-glass);
+}
+.records-table td {
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+.records-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+.records-table .rank-gold { color: #fbbf24; font-weight: 700; }
+.records-table .rank-silver { color: #94a3b8; font-weight: 700; }
+.records-table .rank-bronze { color: #d97706; font-weight: 700; }
+.records-table .score-cell {
+  color: var(--cyan);
+  font-weight: 600;
+}
+.empty-msg {
+  text-align: center;
+  color: var(--text-muted);
+  padding: 32px 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- 響應式 ---------- */
+@media (max-width: 540px) {
+  .glass-card {
+    padding: 28px 20px;
+  }
+  .gradient-title {
+    font-size: 2.2rem;
+  }
+  #game-canvas {
+    width: 320px;
+    height: 320px;
+  }
+  .game-info {
+    gap: 20px;
+  }
+  .stats-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .stat-card {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 12px 16px;
+  }
+  .stat-value { font-size: 1.2rem; }
+  .stat-label { margin-top: 0; }
+}

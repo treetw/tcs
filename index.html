@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="霓虹風格網頁版貪吃蛇遊戲，具備登入系統與分數記錄功能">
+  <title>Neon Snake — 霓虹貪吃蛇</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 動態背景球體 -->
+  <div class="bg-orb bg-orb--cyan"></div>
+  <div class="bg-orb bg-orb--fuchsia"></div>
+
+  <!-- ==================== 登入/註冊畫面 ==================== -->
+  <div id="login-screen" class="screen active">
+    <div class="glass-card glass-card--auth">
+      <h1 class="gradient-title">🐍 Neon Snake</h1>
+      <p class="subtitle">霓虹貪吃蛇</p>
+
+      <!-- 登入表單 -->
+      <form id="auth-form" autocomplete="off">
+        <div class="form-group">
+          <label for="username-input">使用者名稱</label>
+          <input type="text" id="username-input" placeholder="輸入你的名稱" required maxlength="20">
+        </div>
+        <div class="form-group">
+          <label for="password-input">密碼</label>
+          <input type="password" id="password-input" placeholder="輸入密碼" required minlength="4">
+        </div>
+        <div id="auth-error" class="error-msg" hidden></div>
+        <div class="auth-buttons">
+          <button type="submit" id="login-btn" class="neon-btn">登入</button>
+          <button type="button" id="register-btn" class="neon-btn neon-btn--secondary">註冊</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== 遊戲畫面 ==================== -->
+  <div id="game-screen" class="screen">
+    <!-- 頂部導覽列 -->
+    <nav class="top-nav">
+      <span class="nav-user" id="nav-username"></span>
+      <div class="nav-links">
+        <button class="nav-btn" id="nav-records-btn">📊 記錄</button>
+        <button class="nav-btn" id="nav-logout-btn">🚪 登出</button>
+      </div>
+    </nav>
+
+    <div class="glass-card glass-card--game">
+      <h2 class="gradient-title gradient-title--sm">Neon Snake</h2>
+
+      <!-- 即時資訊列 -->
+      <div class="game-info">
+        <div class="info-item">
+          <span class="info-label">分數</span>
+          <span class="info-value" id="current-score">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">最高分</span>
+          <span class="info-value" id="high-score">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">時間</span>
+          <span class="info-value" id="play-time">0s</span>
+        </div>
+      </div>
+
+      <!-- 遊戲畫布 -->
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="400" height="400"></canvas>
+        <!-- 遊戲覆蓋層（開始/結束訊息） -->
+        <div id="game-overlay" class="game-overlay">
+          <div class="overlay-content">
+            <h3 id="overlay-title">準備好了嗎？</h3>
+            <p id="overlay-subtitle">使用方向鍵或 WASD 控制蛇的移動</p>
+            <button id="start-btn" class="neon-btn">開始遊戲</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 遊戲控制 -->
+      <div class="game-controls">
+        <button id="pause-btn" class="neon-btn neon-btn--small" disabled>⏸ 暫停</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 記錄畫面 ==================== -->
+  <div id="records-screen" class="screen">
+    <nav class="top-nav">
+      <span class="nav-user" id="nav-username-records"></span>
+      <div class="nav-links">
+        <button class="nav-btn" id="nav-game-btn">🎮 遊戲</button>
+        <button class="nav-btn" id="nav-logout-btn-records">🚪 登出</button>
+      </div>
+    </nav>
+
+    <div class="glass-card glass-card--records">
+      <h2 class="gradient-title gradient-title--sm">📊 遊戲記錄</h2>
+
+      <!-- 個人統計 -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-games">0</span>
+          <span class="stat-label">遊玩次數</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-best">0</span>
+          <span class="stat-label">最高分</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-avg">0</span>
+          <span class="stat-label">平均分</span>
+        </div>
+      </div>
+
+      <!-- 分頁標籤 -->
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="history">我的記錄</button>
+        <button class="tab-btn" data-tab="leaderboard">排行榜 TOP 10</button>
+      </div>
+
+      <!-- 歷史記錄表 -->
+      <div id="history-tab" class="tab-content active">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>日期時間</th>
+              <th>分數</th>
+              <th>時長</th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <p id="no-history" class="empty-msg" hidden>尚無遊戲記錄，快去玩一場吧！</p>
+      </div>
+
+      <!-- 排行榜 -->
+      <div id="leaderboard-tab" class="tab-content">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>玩家</th>
+              <th>分數</th>
+              <th>日期</th>
+            </tr>
+          </thead>
+          <tbody id="leaderboard-body"></tbody>
+        </table>
+        <p id="no-leaderboard" class="empty-msg" hidden>尚無排行資料。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS 模組 -->
+  <script src="js/auth.js"></script>
+  <script src="js/records.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
